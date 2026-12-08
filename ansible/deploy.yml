@@ -1,0 +1,66 @@
+
+---
+- name: Deploy URL Shortener Application
+  hosts: devops
+  become: yes
+
+  vars:
+    docker_image_name: url-shortener
+    docker_container_name: url-shortener
+    app_port: 3000
+
+    git_repo: "https://github.com/landonmead7/YOUR_REPOSITORY.git"
+    git_branch: main
+    app_directory: /opt/url-shortener
+
+    base_url: "http://34.133.151.4:3000"
+
+  tasks:
+
+    - name: Update apt package list
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: Install Docker, Git, and Python Docker dependencies
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - git
+          - python3-docker
+        state: present
+
+    - name: Ensure Docker is running and enabled
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: yes
+
+    - name: Clone application repository
+      ansible.builtin.git:
+        repo: "{{ git_repo }}"
+        dest: "{{ app_directory }}"
+        version: "{{ git_branch }}"
+        update: yes
+        force: yes
+
+    - name: Build URL shortener Docker image
+      community.docker.docker_image:
+        name: "{{ docker_image_name }}"
+        tag: latest
+        source: build
+        force_source: yes
+        build:
+          path: "{{ app_directory }}"
+
+    - name: Run URL shortener container
+      community.docker.docker_container:
+        name: "{{ docker_container_name }}"
+        image: "{{ docker_image_name }}:latest"
+        state: started
+        recreate: yes
+        restart_policy: unless-stopped
+        published_ports:
+          - "{{ app_port }}:{{ app_port }}"
+        env:
+          BASE_URL: "{{ base_url }}"
+          PORT: "{{ app_port | string }}"
