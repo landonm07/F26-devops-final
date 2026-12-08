@@ -16,3 +16,7 @@ I also tested the connection between my ubuntu and my VM with a ping through inv
 
 4. Verify with curl:
 Ran each of the 5 given curl commands to test that it worked as requested by cross checking results.
+
+I used Chatgpt to help walk me through the creation of the dockerfile and .dockerignore, as well as helping 2 or 3 times to help get me through errors that occured. I also chatted with Gordon for a minute and he fixed an error that was in my deploy.yml
+
+Also attached is a screenshot of my playbook testing.
