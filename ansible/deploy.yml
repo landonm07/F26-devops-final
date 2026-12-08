@@ -10,7 +10,7 @@
     app_port: 3000
 
     git_repo: "https://github.com/landonm07/F26-devops-final.git"
-    git_branch: main
+    git_branch: master
     app_directory: /opt/url-shortener
 
     base_url: "http://34.133.151.4:3000"
