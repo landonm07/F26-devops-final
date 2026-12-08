@@ -9,7 +9,7 @@
     docker_container_name: url-shortener
     app_port: 3000
 
-    git_repo: "https://github.com/landonmead7/YOUR_REPOSITORY.git"
+    git_repo: "https://github.com/landonm07/F26-devops-final.git"
     git_branch: main
     app_directory: /opt/url-shortener
 
